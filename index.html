@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ООО «АЛЬФА-ЮГ» | B2B Производство ЛКМ</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="top">
+
+    <header class="header sticky">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Альфа-Юг" height="35">
+                <span>АЛЬФА-ЮГ</span>
+            </a>
+            <nav>
+                <a href="catalog.html">Каталог</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#analogue">Подбор аналога</a>
+                <a href="#objects">Объекты</a>
+                <a href="#partners">Дилерам</a>
+            </nav>
+            <div class="header-cta">
+                <a href="tel:+79281779348" class="phone">+7 (928) 177-93-48</a>
+                <button onclick="openModal('price')" class="btn-small">Запросить прайс</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <span class="badge">Российское производство</span>
+                <h1>Профессиональные ЛКМ для застройщиков и дилеров</h1>
+                <p>Поставляем экологичные краски и грунтовки премиального качества с прямой отгрузкой с завода в Ростове-на-Дону.</p>
+                <div class="hero-actions">
+                    <a href="catalog.html" class="btn-primary">Перейти в каталог</a>
+                    <a href="#analogue" class="btn-secondary">Подобрать аналог Caparol/Tikkurila</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Каталог продукции</h2>
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterProducts('Все')">Все</button>
+                    <button class="filter-btn" onclick="filterProducts('Интерьерные')">Интерьерные</button>
+                    <button class="filter-btn" onclick="filterProducts('Фасадные')">Фасадные</button>
+                    <button class="filter-btn" onclick="filterProducts('Грунты')">Грунты</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+
+    <section id="analogue" class="analogue-section">
+        <div class="container">
+            <div class="analogue-box reveal">
+                <div class="analogue-text">
+                    <h2>Экономьте до 40% на закупках</h2>
+                    <p>Используете импортные бренды? Мы подберем состав «АЛЬФА-ЮГ», не уступающий по характеристикам, но выгоднее по цене.</p>
+                    <form class="analogue-form">
+                        <input type="text" placeholder="Какую марку используете? (напр. Tikkurila)">
+                        <input type="tel" placeholder="Ваш телефон для расчета выгоды">
+                        <button type="submit">Получить расчет аналогов</button>
+                    </form>
+                </div>
+                <div class="analogue-image">
+                    <img src="analogue2.png" alt="Сравнение">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="calc-section">
+        <div class="container">
+            <h2>Калькулятор расхода материалов</h2>
+            <div class="calc-grid">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label>Площадь окрашивания (м²)</label>
+                        <input type="number" id="calc-area" placeholder="100" oninput="runCalc()">
+                    </div>
+                    <div class="input-group">
+                        <label>Тип поверхности</label>
+                        <select id="calc-surface" onchange="runCalc()">
+                            <option value="1">Гладкая (шпаклевка)</option>
+                            <option value="1.3">Пористая (бетон/кирпич)</option>
+                            <option value="1.5">Фактурные обои</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Кол-во слоев</label>
+                        <select id="calc-layers" onchange="runCalc()">
+                            <option value="1">1 слой</option>
+                            <option value="2" selected>2 слоя</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calc-result">
+                    <div class="result-box">
+                        <span class="res-label">Необходимый объем:</span>
+                        <span id="res-total">0</span> <span class="res-unit">кг</span>
+                        <p class="res-note">*Расчет выполнен на основе среднего расхода 150г/м² на один слой.</p>
+                        <button class="btn-primary" onclick="openModal('price')">Запросить стоимость этого объема</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="objects" class="objects-section">
+        <div class="container">
+            <h2>Объекты, где применяется наша краска</h2>
+            <div class="objects-grid">
+                <div class="object-item reveal">
+                    <div class="obj-img" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="obj-info">
+                        <h4>ЖК «Звездный», Ростов</h4>
+                        <p>Покраска МОП и подземного паркинга. Объем: 12 тонн.</p>
+                    </div>
+                </div>
+                <div class="object-item reveal">
+                    <div class="obj-img" style="background-image: url('https://images.unsplash.com/photo-1517245318073-501b63951303?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="obj-info">
+                        <h4>Бизнес-центр «Альфа», Батайск</h4>
+                        <p>Интерьерные решения премиум-класса.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="partners" class="catalog-section">
+        <div class="container">
+            <h2>Станьте нашим дилером</h2>
+            <div class="product-grid" style="margin-bottom: 50px;">
+                <!-- карточки преимуществ -->
+                <div class="product-card">
+                    <h3>Выгода 30%</h3>
+                    <p>Специальные цены для партнёров при заказе от 100 кг.</p>
+                </div>
+                <div class="product-card">
+                    <h3>Маркетинговая поддержка</h3>
+                    <p>Предоставляем каталоги, образцы и рекламные материалы.</p>
+                </div>
+                <div class="product-card">
+                    <h3>Доставка по РФ</h3>
+                    <p>Отправляем заказы транспортными компаниями.</p>
+                </div>
+            </div>
+
+            <div class="partner-form-card">
+                <h3>Заявка на дилерство</h3>
+                <form class="cta-form">
+                    <input type="text" placeholder="Название компании" required>
+                    <input type="text" placeholder="Контактное лицо" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <button type="submit" class="btn-primary">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="f-col">
+                <h3>ООО «АЛЬФА-ЮГ»</h3>
+                <p>Производство высококачественных ЛКМ с 2022 года.</p>
+                <div class="socials">
+                </div>
+            </div>
+            <div class="f-col">
+                <h4>Документация</h4>
+                <ul>
+                    <li><a href="#">Сертификаты соответствия</a></li>
+                    <li><a href="#">Пожарные протоколы</a></li>
+                    <li><a href="#">Экологические паспорта</a></li>
+                </ul>
+            </div>
+            <div class="f-col">
+                <h4>Контакты</h4>
+                <p>г. Ростов-на-Дону, пр-кт. Космонавтов, 2/2</p>
+                <p><a href="tel:+79281779348">+7 (928) 177-93-48</a></p>
+                <p>infoalfa2022@bk.ru</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+
+    <script src="script.js?v=<?= filemtime('script.js') ?>"></script>
+
+</body>
+</html>
